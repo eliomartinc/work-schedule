@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Work Schedule</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #2c3e50;
+            --accent: #f39c12;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: var(--secondary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: var(--secondary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 { margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .header p { margin: 5px 0 0; opacity: 0.8; font-style: italic; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead { background: #edf2f7; }
+        th {
+            padding: 15px;
+            text-align: left;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #718096;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 0.95rem;
+        }
+
+        tr:hover { background-color: #fcfcfc; }
+
+        /* Estilos de etiquetas */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .bg-morning { background: #e3f2fd; color: #1976d2; }
+        .bg-afternoon { background: #e8f5e9; color: #2e7d32; }
+        .bg-night { background: #f3e5f5; color: #7b1fa2; }
+        .bg-off { background: #ffebee; color: #c62828; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            thead { display: none; }
+            tr {
+                display: block;
+                border: 1px solid #eee;
+                margin: 10px;
+                border-radius: 10px;
+            }
+            td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: right;
+                border-bottom: 1px solid #f1f1f1;
+            }
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                text-transform: uppercase;
+                color: #a0aec0;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Weekly Work Schedule</h1>
+        <p>Employee: John Doe | Department: Operations</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Day of the Week</th>
+                <th>Time / Shift</th>
+                <th>Location</th>
+                <th>Core Activity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Day">Monday</td>
+                <td data-label="Time">08:00 - 16:00</td>
+                <td data-label="Location">Main Office</td>
+                <td data-label="Activity">Team Briefing & Emails</td>
+                <td data-label="Status"><span class="badge bg-morning">Morning Shift</span></td>
+            </tr>
+            <tr>
+                <td data-label="Day">Tuesday</td>
+                <td data-label="Time">08:00 - 16:00</td>
+                <td data-label="Location">Conference Room</td>
+                <td data-label="Activity">Client Presentations</td>
+                <td data-label="Status"><span class="badge bg-morning">Morning Shift</span></td>
+            </tr>
+            <tr>
+                <td data-label="Day">Wednesday</td>
+                <td data-label="Time">14:00 - 22:00</td>
+                <td data-label="Location">Remote / Home</td>
+                <td data-label="Activity">Data Analysis</td>
+                <td data-label="Status"><span class="badge bg-afternoon">Afternoon Shift</span></td>
+            </tr>
+            <tr>
+                <td data-label="Day">Thursday</td>
+                <td data-label="Time">14:00 - 22:00</td>
+                <td data-label="Location">Warehouse</td>
+                <td data-label="Activity">Inventory Management</td>
+                <td data-label="Status"><span class="badge bg-afternoon">Afternoon Shift</span></td>
+            </tr>
+            <tr>
+                <td data-label="Day">Friday</td>
+                <td data-label="Time">18:00 - 02:00</td>
+                <td data-label="Location">Main Office</td>
+                <td data-label="Activity">System Maintenance</td>
+                <td data-label="Status"><span class="badge bg-night">Night Shift</span></td>
+            </tr>
+            <tr>
+                <td data-label="Day">Saturday</td>
+                <td data-label="Time">---</td>
+                <td data-label="Location">Home</td>
+                <td data-label="Activity">Rest & Recovery</td>
+                <td data-label="Status"><span class="badge bg-off">Day Off</span></td>
+            </tr>
+            <tr>
+                <td data-label="Day">Sunday</td>
+                <td data-label="Time">---</td>
+                <td data-label="Location">Home</td>
+                <td data-label="Activity">Personal Projects</td>
+                <td data-label="Status"><span class="badge bg-off">Day Off</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
